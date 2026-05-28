@@ -1,8 +1,22 @@
 import java.util.Scanner;
 class TaskManager {
-	int n;
-	String[] tasks;
-	boolean[] completed;
+	private int n;
+	privateString[] tasks;
+	private boolean[] completed;
+  public void setTasks(String[] tasks) {
+        	this.tasks=tasks;
+        }
+  public String[] getTasks() {
+        	return tasks;
+        }
+        
+  public void setCompletedTasks(boolean[] completed)
+        {
+        	this.completed=completed;
+        }
+  public boolean[] getCompletedTasks() {
+        	return completed;
+        }
 	void create(Scanner sc) {
 		System.out.println("Enter Number of Tasks");
 		n=sc.nextInt();
@@ -46,15 +60,47 @@ class TaskManager {
 	}
 }
 
+public class AppLock {
+	void lockApp() {
+		System.out.println("App is locked");
+		
+	}
+	void unlockApp() {
+		System.out.println("App is unlocked");
+	}
+}
+
+class Youtube extends AppLock {
+	void youtubeLockorUnlock(TaskManager t) {
+                //TaskManager t=new TaskManager();
+                AppLock a=new AppLock();
+                int count=0;
+                for(int i=0;i<t.getCompletedTasks().length;i++) {
+                        if(t.getCompletedTasks()[i]==true) 
+                                count++;
+                }
+                if(count==(t.getCompletedTasks().length)) {
+                      //  System.out.println("All Task are completed ");
+                       // System.out.println("Youtube  unlocked");
+                       a.unlockApp();
+                }
+                else {
+                        //System.out.println("Tasks are not completed!");
+                        //System.out.println("Youtube is Locked");
+                        a.lockApp();
+                }
+        }
+}
+
 class Music {
 	void musicUnlockOrLock(TaskManager t) {
 		//TaskManager t=new TaskManager();
 		int count=0;
-		for(int i=0;i<t.completed.length;i++) {
-			if(t.completed[i]==true) 
+		for(int i=0;i<t.getCompletedTasks().length;i++) {
+			if(t.getCompletedTasks()[i]) 
 				count++;
 		}
-		if(count==(t.completed.length)) {
+		if(count==(t.getCompletedTasks().length)) {
 			System.out.println("All Task are completed ");
 			System.out.println("Music unlocked");
 		}
@@ -69,11 +115,33 @@ class Main {
 	public static void main(String[] args) {
 		Scanner sc=new Scanner(System.in);
 		TaskManager tr=new TaskManager();
-		tr.create(sc);
-		tr.displayTasks();
-		tr.completedTasks(sc);
-		tr.trackStatus();
 		Music m=new Music();
-		m.musicUnlockOrLock(tr);
+        while(true) {
+            System.out.println("1.Add Tasks\n 2.Show Tasks\n 3.Completed Tasks\n 4.Track Status\n 5.Music status\n 6.Exit\n");
+            System.out.println("Enter your choice");
+            int choice=sc.nextInt();
+            sc.nextLine();
+            switch(choice) {
+                 case 1:
+                	     tr.create(sc);
+                			  break;
+                	case 2:
+                			  tr.displayTasks();
+                			  break;
+                	case 3:
+                			  tr.completedTasks(sc);
+                			  break;
+                	case 4:
+                			  tr.trackStatus();
+                			  break;
+                 case 5:
+                      m.musicUnlockOrLock(tr);
+                			  break;
+                	case 6:
+                			 System.exit(0);
+                	default:
+                			 System.out.println("Wrong choice");
+                	}
+        }
 	}
 }
